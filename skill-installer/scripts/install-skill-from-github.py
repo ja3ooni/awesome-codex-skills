@@ -127,6 +127,8 @@ def _validate_skill_name(name: str) -> None:
 
 def _git_sparse_checkout(repo_url: str, ref: str, paths: list[str], dest_dir: str) -> str:
     repo_dir = os.path.join(dest_dir, "repo")
+    if os.path.exists(repo_dir):
+        shutil.rmtree(repo_dir, ignore_errors=True)
     clone_cmd = [
         "git",
         "clone",
@@ -157,7 +159,6 @@ def _git_sparse_checkout(repo_url: str, ref: str, paths: list[str], dest_dir: st
             ]
         )
     _run_git(["git", "-C", repo_dir, "sparse-checkout", "set", *paths])
-    _run_git(["git", "-C", repo_dir, "checkout", ref])
     return repo_dir
 
 
